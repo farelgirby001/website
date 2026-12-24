@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universitas Cakrawala</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #081d38;
+        --blue: #123b70;
+        --gold: #d9aa55;
+        --light: #f5f7fb;
+        --text: #26364d;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 85px;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--text);
+        background: white;
+      }
+      /* NAVBAR */
+      .navbar {
+        background: rgba(255, 255, 255, 0.97);
+        padding: 18px 0;
+        box-shadow: 0 3px 20px rgba(0, 0, 0, 0.05);
+      }
+      .navbar-brand {
+        font-size: 23px;
+        font-weight: 800;
+        color: var(--navy);
+        letter-spacing: 1px;
+      }
+      .navbar-brand span {
+        color: var(--gold);
+      }
+      .nav-link {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+        margin: 0 10px;
+        transition: 0.3s;
+      }
+      .nav-link:hover {
+        color: var(--gold);
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: var(--navy);
+        border: 1px solid var(--gold);
+        font-weight: 800;
+        padding: 13px 25px;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+      .btn-gold:hover {
+        background: white;
+        color: var(--navy);
+        border-color: white;
+        transform: translateY(-3px);
+      }
+      /* HERO */
+      .hero {
+        min-height: 680px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(5, 22, 45, 0.95),
+            rgba(5, 22, 45, 0.65),
+            rgba(5, 22, 45, 0.2)
+          ),
+          url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=90");
+        background-size: cover;
+        background-position: center;
+        color: white;
+      }
+      .hero-content {
+        max-width: 750px;
+        padding: 90px 0;
+      }
+      .hero-label {
+        color: var(--gold);
+        font-weight: 800;
+        letter-spacing: 3px;
+        font-size: 12px;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 5vw, 65px);
+        line-height: 1.2;
+        font-weight: 800;
+        margin: 22px 0;
+      }
+      .hero h1 span {
+        color: var(--gold);
+      }
+      .hero p {
+        color: #d5deeb;
+        font-size: 16px;
+        line-height: 1.9;
+        max-width: 580px;
+      }
+      .btn-outline-custom {
+        border: 1px solid white;
+        color: white;
+        padding: 13px 25px;
+        border-radius: 5px;
+        font-weight: 700;
+        transition: 0.3s;
+      }
+      .btn-outline-custom:hover {
+        background: white;
+        color: var(--navy);
+      }
+      /* GENERAL SECTION */
+      section {
+        overflow: hidden;
+      }
+      .section-label {
+        color: #b88936;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-size: clamp(28px, 4vw, 39px);
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .section-desc {
+        color: #778397;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+      /* PROFILE */
+      .profile-img {
+        width: 100%;
+        height: 430px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .profile-info {
+        padding-left: 25px;
+      }
+      .stat-box {
+        background: var(--light);
+        padding: 22px 10px;
+        border-radius: 7px;
+        text-align: center;
+        border-bottom: 3px solid var(--gold);
+      }
+      .stat-box h3 {
+        font-weight: 800;
+        color: var(--navy);
+        font-size: 27px;
+      }
+      .stat-box p {
+        font-size: 11px;
+        color: #778397;
+        margin: 0;
+      }
+      /* PROGRAM */
+      .program-section {
+        background: var(--light);
+      }
+      .program-card {
+        background: white;
+        border: 1px solid #edf0f5;
+        padding: 30px;
+        border-radius: 8px;
+        height: 100%;
+        transition: 0.35s;
+      }
+      .program-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(8, 29, 56, 0.1);
+        border-color: var(--gold);
+      }
+      .program-icon {
+        width: 60px;
+        height: 60px;
+        background: #fbf5e9;
+        color: #b88936;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        font-size: 27px;
+        margin-bottom: 22px;
+      }
+      .program-card h5 {
+        font-weight: 800;
+        color: var(--navy);
+        font-size: 17px;
+      }
+      .program-card p {
+        color: #7a8799;
+        font-size: 13px;
+        line-height: 1.8;
+        min-height: 70px;
+      }
+      .program-card button {
+        color: var(--blue);
+        border: none;
+        background: none;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .program-card button:hover {
+        color: #b88936;
+      }
+      /* FACILITIES */
+      .facility-card {
+        border: none;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+        height: 100%;
+        transition: 0.3s;
+      }
+      .facility-card:hover {
+        transform: translateY(-7px);
+      }
+      .facility-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+      .facility-card:hover img {
+        transform: scale(1.04);
+      }
+      .facility-card .card-body {
+        padding: 25px;
+      }
+      .facility-card h5 {
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .facility-card p {
+        color: #778397;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      /* CTA */
+      .cta {
+        background:
+          linear-gradient(rgba(6, 27, 53, 0.94), rgba(6, 27, 53, 0.94)),
+          url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1500&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+      }
+      .cta h2 {
+        font-size: 36px;
+        font-weight: 800;
+      }
+      .cta p {
+        color: #cbd5e1;
+        font-size: 14px;
+      }
+      /* CONTACT */
+      .contact-box {
+        background: var(--light);
+        padding: 30px 15px;
+        height: 100%;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+      .contact-box:hover {
+        background: var(--navy);
+        color: white;
+      }
+      .contact-box i {
+        font-size: 30px;
+        color: var(--gold);
+        margin-bottom: 15px;
+      }
+      .contact-box p {
+        color: #778397;
+        font-size: 13px;
+        margin: 0;
+      }
+      .contact-box:hover p {
+        color: #d5deeb;
+      }
+      /* FOOTER */
+      footer {
+        background: #06172d;
+        color: white;
+        padding: 45px 0 20px;
+      }
+      footer h4 {
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      footer h4 span {
+        color: var(--gold);
+      }
+      footer p {
+        color: #aab8ca;
+        font-size: 13px;
+      }
+      .footer-line {
+        border-color: #263b55;
+      }
+      /* MODAL */
+      .modal-content {
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .modal-header {
+        background: var(--navy);
+        color: white;
+        padding: 22px;
+      }
+      .modal-body {
+        padding: 28px;
+      }
+      .form-control,
+      .form-select {
+        padding: 12px;
+        border-radius: 5px;
+        font-size: 13px;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(217, 170, 85, 0.15);
+      }
+      .form-label {
+        font-size: 13px;
+        color: var(--navy);
+      }
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .hero {
+          min-height: 580px;
+          background-position: 60% center;
+        }
+        .hero h1 {
+          font-size: 39px;
+        }
+        .profile-info {
+          padding-left: 12px;
+          margin-top: 20px;
+        }
+        .profile-img {
+          height: 300px;
+        }
+        .cta h2 {
+          font-size: 27px;
+        }
+        .navbar-nav {
+          padding: 15px 0;
+        }
+        .nav-link {
+          margin: 5px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="#beranda"> CAKRA<span>WALA.</span> </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuNavbar">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#beranda">BERANDA</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#profil">PROFIL</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#program">PROGRAM STUDI</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#fasilitas">FASILITAS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">KONTAK</a>
+            </li>
+          </ul>
+          <button
+            class="btn btn-gold ms-lg-3"
+            data-bs-toggle="modal"
+            data-bs-target="#formDaftar"
+          >
+            DAFTAR SEKARANG
+          </button>
+        </div>
+      </div>
+    </nav>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-label">SELAMAT DATANG DI UNIVERSITAS CAKRAWALA</div>
+          <h1>Membangun Masa Depan <span>Melalui Pendidikan.</span></h1>
+          <p>
+            Tempat terbaik untuk mengembangkan potensi, memperluas wawasan, dan
+            mempersiapkan diri menjadi generasi unggul yang siap menghadapi
+            tantangan masa depan.
+          </p>
+          <div class="mt-4">
+            <button
+              class="btn btn-gold btn-lg me-2 mb-2"
+              data-bs-toggle="modal"
+              data-bs-target="#formDaftar"
+            >
+              Daftar Mahasiswa Baru
+            </button>
+            <a href="#profil" class="btn btn-outline-custom btn-lg mb-2">
+              Jelajahi Kampus
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PROFIL -->
+    <section class="py-5" id="profil">
+      <div class="container py-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <img
+              class="profile-img"
+              src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85"
+              alt="Lingkungan kampus"
+            />
+          </div>
+          <div class="col-lg-6">
+            <div class="profile-info">
+              <div class="section-label">TENTANG KAMI</div>
+              <h2 class="section-title mb-4">Mengenal Universitas Cakrawala</h2>
+              <p class="section-desc">
+                Universitas Cakrawala merupakan institusi pendidikan tinggi yang
+                berkomitmen memberikan pendidikan berkualitas dan membangun
+                generasi yang unggul, kreatif, serta inovatif.
+              </p>
+              <p class="section-desc">
+                Dengan lingkungan belajar yang nyaman, tenaga pengajar
+                profesional, dan fasilitas modern, kami mendukung setiap
+                mahasiswa untuk meraih potensi terbaiknya.
+              </p>
+              <div class="row g-3 mt-3">
+                <div class="col-4">
+                  <div class="stat-box">
+                    <h3>6+</h3>
+                    <p>Program Studi</p>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box">
+                    <h3>50+</h3>
+                    <p>Dosen</p>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box">
+                    <h3>1K+</h3>
+                    <p>Mahasiswa</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PROGRAM STUDI -->
+    <section class="program-section py-5" id="program">
+      <div class="container py-5">
+        <div class="text-center mb-5">
+          <div class="section-label">PENDIDIKAN KAMI</div>
+          <h2 class="section-title">Program Studi Unggulan</h2>
+          <p class="section-desc">
+            Temukan bidang pendidikan yang sesuai dengan minat dan masa depanmu.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="program-card">
+              <div class="program-icon"><i class="bi bi-laptop"></i></div>
+              <h5>Sistem Informasi</h5>
+              <p>
+                Mempelajari teknologi informasi dan pengelolaan sistem untuk
+                mendukung kebutuhan organisasi.
+              </p>
+              <button onclick="pilihProdi('Sistem Informasi')">
+                PILIH PROGRAM <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="program-card">
+              <div class="program-icon"><i class="bi bi-code-slash"></i></div>
+              <h5>Teknik Informatika</h5>
+              <p>
+                Mempelajari pemrograman, perangkat lunak, dan perkembangan
+                teknologi komputer.
+              </p>
+              <button onclick="pilihProdi('Teknik Informatika')">
+                PILIH PROGRAM <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="program-card">
+              <div class="program-icon">
+                <i class="bi bi-graph-up-arrow"></i>
+              </div>
+              <h5>Manajemen</h5>
+              <p>
+                Mempelajari pengelolaan bisnis, organisasi, dan strategi
+                perusahaan.
+              </p>
+              <button onclick="pilihProdi('Manajemen')">
+                PILIH PROGRAM <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="program-card">
+              <div class="program-icon"><i class="bi bi-calculator"></i></div>
+              <h5>Akuntansi</h5>
+              <p>
+                Mempelajari pencatatan, pengelolaan, dan pelaporan keuangan.
+              </p>
+              <button onclick="pilihProdi('Akuntansi')">
+                PILIH PROGRAM <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="program-card">
+              <div class="program-icon"><i class="bi bi-megaphone"></i></div>
+              <h5>Ilmu Komunikasi</h5>
+              <p>Mempelajari komunikasi, media, dan hubungan masyarakat.</p>
+              <button onclick="pilihProdi('Ilmu Komunikasi')">
+                PILIH PROGRAM <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="program-card">
+              <div class="program-icon"><i class="bi bi-bank"></i></div>
+              <h5>Ilmu Hukum</h5>
+              <p>
+                Mempelajari aturan hukum dan penerapannya dalam kehidupan
+                masyarakat.
+              </p>
+              <button onclick="pilihProdi('Ilmu Hukum')">
+                PILIH PROGRAM <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FASILITAS -->
+    <section class="py-5" id="fasilitas">
+      <div class="container py-5">
+        <div class="text-center mb-5">
+          <div class="section-label">SARANA DAN PRASARANA</div>
+          <h2 class="section-title">Fasilitas Kampus</h2>
+          <p class="section-desc">
+            Lingkungan dan fasilitas untuk mendukung pengalaman belajar terbaik.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card facility-card">
+              <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+                alt="Ruang kelas"
+              />
+              <div class="card-body">
+                <h5>Ruang Kelas Modern</h5>
+                <p>
+                  Ruang belajar nyaman yang mendukung kegiatan perkuliahan
+                  secara optimal.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card facility-card">
+              <img
+                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85"
+                alt="Perpustakaan"
+              />
+              <div class="card-body">
+                <h5>Perpustakaan</h5>
+                <p>
+                  Menyediakan berbagai sumber bacaan untuk meningkatkan
+                  pengetahuan mahasiswa.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card facility-card">
+              <img
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85"
+                alt="Laboratorium"
+              />
+              <div class="card-body">
+                <h5>Laboratorium</h5>
+                <p>
+                  Fasilitas praktik untuk mengembangkan kemampuan dan
+                  keterampilan mahasiswa.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CTA -->
+    <section class="cta py-5">
+      <div class="container py-5">
+        <div class="section-label">MASA DEPAN DIMULAI DI SINI</div>
+        <h2>Wujudkan Impianmu Bersama Kami</h2>
+        <p class="mt-3">
+          Jadilah bagian dari Universitas Cakrawala dan mulai perjalanan menuju
+          masa depan yang lebih baik.
+        </p>
+        <button
+          class="btn btn-gold btn-lg mt-3"
+          data-bs-toggle="modal"
+          data-bs-target="#formDaftar"
+        >
+          DAFTAR SEKARANG <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+    <!-- KONTAK -->
+    <section class="py-5" id="kontak">
+      <div class="container py-5">
+        <div class="text-center mb-5">
+          <div class="section-label">INFORMASI KAMPUS</div>
+          <h2 class="section-title">Hubungi Kami</h2>
+          <p class="section-desc">
+            Kami siap membantu memberikan informasi mengenai kampus.
+          </p>
+        </div>
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="contact-box">
+              <i class="bi bi-geo-alt"></i>
+              <h5 class="fw-bold">Alamat</h5>
+              <p>Jl. Pendidikan No. 10, Indonesia</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-box">
+              <i class="bi bi-envelope"></i>
+              <h5 class="fw-bold">Email</h5>
+              <p>info@cakrawala.ac.id</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-box">
+              <i class="bi bi-telephone"></i>
+              <h5 class="fw-bold">Telepon</h5>
+              <p>0812-3456-7890</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+      <div class="container text-center">
+        <h4>CAKRA<span>WALA.</span></h4>
+        <p class="mt-3">
+          Universitas Cakrawala - Membangun Generasi Unggul dan Berprestasi.
+        </p>
+        <hr class="footer-line" />
+        <p class="mb-0">© 2026 Universitas Cakrawala. Semua Hak Dilindungi.</p>
+      </div>
+    </footer>
+    <!-- MODAL PENDAFTARAN -->
+    <div class="modal fade" id="formDaftar" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title fw-bold">Pendaftaran Mahasiswa Baru</h5>
+              <small class="text-white-50">Universitas Cakrawala</small>
+            </div>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="pendaftaran">
+              <div class="mb-3">
+                <label class="form-label fw-bold">Nama Lengkap</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="nama"
+                  placeholder="Masukkan nama lengkap"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  name="email"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">Nomor HP</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  name="nomor"
+                  placeholder="Masukkan nomor HP"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">Alamat</label>
+                <textarea
+                  class="form-control"
+                  name="alamat"
+                  rows="3"
+                  placeholder="Masukkan alamat lengkap"
+                  required
+                ></textarea>
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-bold">Program Studi</label>
+                <select class="form-select" name="prodi" required>
+                  <option value="">-- Pilih Program Studi --</option>
+                  <option>Sistem Informasi</option>
+                  <option>Teknik Informatika</option>
+                  <option>Manajemen</option>
+                  <option>Akuntansi</option>
+                  <option>Ilmu Komunikasi</option>
+                  <option>Ilmu Hukum</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-gold w-100 py-3">
+                KIRIM PENDAFTARAN <i class="bi bi-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Memilih program studi
+      function pilihProdi(prodi) {
+        document.querySelector('select[name="prodi"]').value = prodi;
+        const modal = bootstrap.Modal.getOrCreateInstance(
+          document.getElementById("formDaftar"),
+        );
+        modal.show();
+      }
+      // Proses pendaftaran
+      document
+        .getElementById("pendaftaran")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+          }
+          const nama = this.elements["nama"].value;
+          alert(
+            "Terima kasih, " +
+              nama +
+              "! Formulir berhasil dikirim. Silakan hubungi pihak kampus untuk informasi selanjutnya.",
+          );
+          this.reset();
+          const modal = bootstrap.Modal.getOrCreateInstance(
+            document.getElementById("formDaftar"),
+          );
+          modal.hide();
+        });
+      // Menutup menu setelah memilih navigasi
+      document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          const menu = document.getElementById("menuNavbar");
+          const bsCollapse = bootstrap.Collapse.getInstance(menu);
+          if (bsCollapse) {
+            bsCollapse.hide();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
